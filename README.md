@@ -43,6 +43,8 @@ npm run dev
 
 Open the Vite URL (normally `http://localhost:5173`). Set `VITE_API_URL` if the API is hosted at a different origin; the default is `http://localhost:5000/api`. Camera scanning requires a secure browser context (localhost or HTTPS) and camera permission.
 
+For Vercel, set the project Root Directory to `frontend` and configure `VITE_API_URL` as the public API base URL, including `/api`. The API is an ASP.NET Core service and must be hosted separately; `localhost` only works for local development. Set its database connection, JWT signing key, and bootstrap administrator credentials as server-side environment variables. The Vercel rewrite in `frontend/vercel.json` serves the React app for direct visits to client routes such as `/login`.
+
 ## API outline
 
 - `POST /api/auth/login`
